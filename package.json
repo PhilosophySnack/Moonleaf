@@ -1,0 +1,55 @@
+{
+  "name": "moonleaf",
+  "productName": "银月猫典",
+  "productNameEn": "Moonleaf",
+  "private": true,
+  "version": "0.1.19",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "type": "module",
+  "main": "dist/electron/main.cjs",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "characters/*"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.desktop.json && tsc -p tsconfig.preload.json && tsc -p tsconfig.worker.json",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build-native.mjs && node scripts/build-electron.mjs && vite build",
+    "build:original": "npm run build -- --mode ginkgo-original",
+    "start": "npm run build && electron .",
+    "package": "npm run build && node scripts/package.mjs",
+    "sign:update": "node scripts/sign-update.mjs",
+    "package:original": "npm run build:original && node scripts/package.mjs",
+    "showcase:spellbook": "node scripts/build-spellbook-showcase.mjs",
+    "showcase:loading": "node scripts/build-spellbook-showcase.mjs --loading",
+    "showcase:ginkgo": "node scripts/build-ginkgo-showcase.mjs",
+    "showcase:walk": "node scripts/build-ginkgo-showcase.mjs --walk",
+    "verify": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@goopui/core": "0.1.0-alpha.0",
+    "@radix-ui/react-select": "2.5.0",
+    "@radix-ui/react-slider": "1.7.0",
+    "planck": "1.5.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.186.0",
+    "@vitejs/plugin-react": "6.0.1",
+    "electron": "45.6.1",
+    "playwright-core": "1.56.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "8.4.1"
+  }
+}

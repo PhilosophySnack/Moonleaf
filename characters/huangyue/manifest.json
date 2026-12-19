@@ -1,0 +1,337 @@
+{
+  "id": "huangyue",
+  "order": 1,
+  "baseScale": 0.6,
+  "verticalPadding": 0.28,
+  "name": {
+    "zh": "黄月",
+    "en": "Huangyue"
+  },
+  "modes": [
+    "3D"
+  ],
+  "defaultMode": "3D",
+  "inputModes": [
+    "3D"
+  ],
+  "edgePeek": true,
+  "gaze": true,
+  "typingStyles": {
+    "3D": [
+      "upright",
+      "centered",
+      "teleport"
+    ]
+  },
+  "deskFinishes": {
+    "3D": [
+      "original"
+    ]
+  },
+  "actions": {
+    "3D": [
+      "play-stand",
+      "play-sitSlow",
+      "play-sitFast",
+      "play-rise",
+      "play-run",
+      "play-walk",
+      "play-ears",
+      "play-sitIdle",
+      "play-loaf",
+      "play-tuck",
+      "play-sleep",
+      "play-wake",
+      "play-stretch",
+      "play-sideSleep",
+      "play-roll",
+      "play-pickup",
+      "play-land",
+      "play-touch",
+      "play-edge",
+      "play-typeUpright",
+      "play-typeLean",
+      "play-typeHop",
+      "play-mouse",
+      "face-auto",
+      "face-neutral",
+      "face-happy",
+      "face-angry",
+      "face-curious",
+      "ears-auto",
+      "ears-upright",
+      "ears-airplane",
+      "ears-left",
+      "ears-right",
+      "ears-twitch-left",
+      "ears-twitch-right",
+      "tail-auto",
+      "tail-sway",
+      "tail-lift",
+      "tail-release",
+      "tail-sweep",
+      "tail-tap",
+      "tail-side-left",
+      "tail-side-right",
+      "tail-side-flick-left",
+      "tail-side-flick-right"
+    ]
+  },
+  "partControls": {
+    "3D": [
+      {
+        "label": "partFace",
+        "options": [
+          "face-auto",
+          "face-neutral",
+          "face-happy",
+          "face-angry",
+          "face-curious"
+        ]
+      },
+      {
+        "label": "partEars",
+        "options": [
+          "ears-auto",
+          "ears-upright",
+          "ears-airplane",
+          "ears-left",
+          "ears-right",
+          "ears-twitch-left",
+          "ears-twitch-right"
+        ]
+      },
+      {
+        "label": "partTail",
+        "options": [
+          "tail-auto",
+          "tail-sway",
+          "tail-lift",
+          "tail-release",
+          "tail-sweep",
+          "tail-tap",
+          "tail-side-left",
+          "tail-side-right",
+          "tail-side-flick-left",
+          "tail-side-flick-right"
+        ]
+      }
+    ]
+  },
+  "labels": {
+    "play-stand": {
+      "zh": "站立",
+      "en": "Stand"
+    },
+    "play-sitSlow": {
+      "zh": "慢慢坐下",
+      "en": "Sit slowly"
+    },
+    "play-sitFast": {
+      "zh": "利落坐下",
+      "en": "Sit quickly"
+    },
+    "play-rise": {
+      "zh": "起身",
+      "en": "Stand up"
+    },
+    "play-walk": {
+      "zh": "四肢慢走",
+      "en": "Slow walk"
+    },
+    "play-run": {
+      "zh": "疾跑",
+      "en": "Gallop"
+    },
+    "play-ears": {
+      "zh": "侧耳听声",
+      "en": "Listen"
+    },
+    "play-sitIdle": {
+      "zh": "坐着张望",
+      "en": "Look around"
+    },
+    "play-loaf": {
+      "zh": "母鸡蹲",
+      "en": "Loaf"
+    },
+    "play-tuck": {
+      "zh": "揣爪打盹",
+      "en": "Tuck paws"
+    },
+    "play-sleep": {
+      "zh": "入睡",
+      "en": "Sleep"
+    },
+    "play-wake": {
+      "zh": "醒来",
+      "en": "Wake"
+    },
+    "play-stretch": {
+      "zh": "伸懒腰",
+      "en": "Stretch"
+    },
+    "play-sideSleep": {
+      "zh": "侧卧休息",
+      "en": "Rest on side"
+    },
+    "play-roll": {
+      "zh": "翻身撒娇",
+      "en": "Roll over"
+    },
+    "play-pickup": {
+      "zh": "拎起摇晃",
+      "en": "Pick up"
+    },
+    "play-land": {
+      "zh": "放下",
+      "en": "Set down"
+    },
+    "play-touch": {
+      "zh": "摸摸黄月",
+      "en": "Pet Huangyue"
+    },
+    "play-edge": {
+      "zh": "扒边张望",
+      "en": "Peek over edge"
+    },
+    "play-typeUpright": {
+      "zh": "直坐打字",
+      "en": "Type upright"
+    },
+    "play-typeLean": {
+      "zh": "俯身候键",
+      "en": "Type leaning forward"
+    },
+    "play-typeHop": {
+      "zh": "瞬移打字",
+      "en": "Scoot and type"
+    },
+    "play-mouse": {
+      "zh": "使用弦月鼠标",
+      "en": "Use Crescent Moon mouse"
+    },
+    "face-auto": {
+      "zh": "跟随动作",
+      "en": "Follow action"
+    },
+    "face-neutral": {
+      "zh": "中性",
+      "en": "Neutral"
+    },
+    "face-happy": {
+      "zh": "开心",
+      "en": "Happy"
+    },
+    "face-angry": {
+      "zh": "生气",
+      "en": "Angry"
+    },
+    "face-curious": {
+      "zh": "好奇",
+      "en": "Curious"
+    },
+    "ears-auto": {
+      "zh": "跟随动作",
+      "en": "Follow action"
+    },
+    "ears-upright": {
+      "zh": "警觉竖耳",
+      "en": "Perk up"
+    },
+    "ears-airplane": {
+      "zh": "飞机耳",
+      "en": "Flatten ears"
+    },
+    "ears-left": {
+      "zh": "听左侧",
+      "en": "Listen left"
+    },
+    "ears-right": {
+      "zh": "听右侧",
+      "en": "Listen right"
+    },
+    "ears-twitch-left": {
+      "zh": "左耳轻抖",
+      "en": "Flick left ear"
+    },
+    "ears-twitch-right": {
+      "zh": "右耳轻抖",
+      "en": "Flick right ear"
+    },
+    "tail-auto": {
+      "zh": "跟随动作",
+      "en": "Follow action"
+    },
+    "tail-sway": {
+      "zh": "左右跟摆",
+      "en": "Sway"
+    },
+    "tail-lift": {
+      "zh": "轻抬尾巴",
+      "en": "Lift"
+    },
+    "tail-release": {
+      "zh": "缓缓放尾",
+      "en": "Lower"
+    },
+    "tail-sweep": {
+      "zh": "贴地低扫",
+      "en": "Sweep low"
+    },
+    "tail-tap": {
+      "zh": "尾尖轻拍",
+      "en": "Tap tip"
+    },
+    "tail-side-left": {
+      "zh": "左侧慢摆",
+      "en": "Sway on left"
+    },
+    "tail-side-right": {
+      "zh": "右侧慢摆",
+      "en": "Sway on right"
+    },
+    "tail-side-flick-left": {
+      "zh": "左侧甩尾尖",
+      "en": "Flick tip on left"
+    },
+    "tail-side-flick-right": {
+      "zh": "右侧甩尾尖",
+      "en": "Flick tip on right"
+    },
+    "original": {
+      "zh": "月相键盘",
+      "en": "Moon Phase keyboard"
+    },
+    "upright": {
+      "zh": "直坐打字",
+      "en": "Upright"
+    },
+    "centered": {
+      "zh": "俯身候键",
+      "en": "Leaning forward"
+    },
+    "teleport": {
+      "zh": "瞬移打字",
+      "en": "Scooting"
+    },
+    "partFace": {
+      "zh": "表情",
+      "en": "Expression"
+    },
+    "partEars": {
+      "zh": "耳朵",
+      "en": "Ears"
+    },
+    "partTail": {
+      "zh": "尾巴",
+      "en": "Tail"
+    }
+  },
+  "actionHints": {
+    "3D": {
+      "zh": "轻点黄月的鼻尖、头、下巴或尾巴。拖到屏幕边缘可以扒边，往里拉就能拎回来。",
+      "en": "Tap Huangyue’s nose, head, chin or tail. Drag her to a screen edge to perch, then pull inward to pick her up."
+    }
+  }
+}

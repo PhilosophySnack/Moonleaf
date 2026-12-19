@@ -1,0 +1,50 @@
+.quit-pet{
+  display:inline-flex;align-items:center;gap:9px;min-height:42px;padding-right:2px;
+  color:#30313a;font-size:14px;font-weight:550;letter-spacing:.035em;
+  text-shadow:0 1px 0 #ffffff85;white-space:nowrap;user-select:none;
+  border-radius:22px 6px 6px 22px;
+}
+.quit-pet:focus-visible{outline:2px solid var(--ring);outline-offset:4px}
+.eclipse-key{
+  position:relative;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 24deg,#fefbf6,#8c8c96 21%,#f6f4f1 39%,#9898a1 62%,#fffcf4 78%,#fefbf6);
+  box-shadow:0 1px 1px #14101c66,0 2px 5px #14101c30;
+  transition:transform .12s ease-out;
+}
+.eclipse-key::before,.eclipse-key::after{
+  content:"";position:absolute;border-radius:50%;
+}
+.eclipse-key::before{
+  inset:1.4px;
+  background:radial-gradient(ellipse at 32% 3%,#ffffff26,transparent 53%),
+    linear-gradient(145deg,#292932 15%,#19191f 46%,#0e0e14 78%,#2b2a32);
+  box-shadow:inset 0 0 0 1px #121219,inset 0 2px 2px #fff3;
+}
+.eclipse-key svg{
+  position:relative;display:block;filter:drop-shadow(0 1px .6px #000b);
+  transition:filter .25s;
+}
+.eclipse-key::after{
+  inset:-3px;border:1px solid #fffdf1eb;opacity:0;transform:scale(.87);
+  box-shadow:0 0 5px #fffefa,0 0 14px 2px #e8ecffdb,inset 0 0 4px #fff8;
+  transition:opacity .22s,transform .28s ease-out;
+}
+.quit-pet:enabled:is(:hover,:focus-visible) .eclipse-key::after{opacity:1;transform:scale(1)}
+.quit-pet:enabled:is(:hover,:focus-visible) .eclipse-key svg{
+  filter:brightness(1.14) drop-shadow(0 0 2px #fff0cf9c);
+}
+.quit-pet:active .eclipse-key{transform:translateY(1px) scale(.94)}
+.quit-pet:disabled .eclipse-key::after{animation:moon-ring-in .24s ease-in both}
+.quit-pet:disabled .eclipse-key svg{animation:moon-light-out .24s ease-in both}
+@keyframes moon-ring-in{
+  from{opacity:1;transform:scale(1)}
+  to{opacity:0;transform:scale(.25)}
+}
+@keyframes moon-light-out{
+  from{clip-path:circle(85% at 34% 66%)}
+  to{clip-path:circle(0% at 34% 66%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .quit-pet .eclipse-key,.quit-pet .eclipse-key::after,.quit-pet .eclipse-key svg{transition:none}
+  .quit-pet:disabled .eclipse-key::after,.quit-pet:disabled .eclipse-key svg{animation:none}
+}

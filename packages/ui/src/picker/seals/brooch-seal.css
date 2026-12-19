@@ -1,0 +1,95 @@
+.brooch-seal {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: none;
+  background: none;
+  flex: none;
+  vertical-align: middle;
+}
+button.brooch-seal:enabled {cursor: pointer}
+button.brooch-seal:disabled {opacity: 1; pointer-events: none}
+button.brooch-seal:focus-visible {outline: 2px solid #b98743; outline-offset: 1px; border-radius: 10px}
+.brooch-jewel {
+  display: block;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 1px .65px #1712227a) drop-shadow(0 3px 3px #2217264d);
+}
+/* The engraving is drawn around (0, 0), with a negative viewBox origin. */
+.brooch-pin, .brooch-stone, .brooch-flash {transform-origin: 0 0}
+.brooch-pin {--brooch-angle: 45deg; transform: rotate(var(--brooch-angle))}
+.brooch-opposite {--brooch-angle: -45deg}
+.brooch-sheen, .brooch-flash {opacity: 0}
+.brooch-flash {filter: drop-shadow(0 0 5px #ffbc4a)}
+.brooch-amber {transition: filter .2s ease-out}
+.brooch-seal[data-phase=idle]:is(:hover,:focus-visible) .brooch-amber {
+  filter: brightness(1.42) drop-shadow(0 0 5px #ffb327);
+}
+.brooch-seal[data-phase=idle]:is(:hover,:focus-visible) .brooch-sheen {
+  animation: brooch-polish calc(620ms * var(--pace,1)) ease-in-out;
+}
+.brooch-seal[data-phase=closing] .brooch-pin {
+  animation: brooch-fold calc(520ms * var(--pace,1)) ease-in-out both;
+}
+.brooch-seal[data-phase=closing] .brooch-stone {
+  animation: brooch-quench calc(520ms * var(--pace,1)) ease-in-out both;
+}
+.brooch-seal[data-phase=closing] .brooch-flash {
+  animation: brooch-spark calc(520ms * var(--pace,1)) ease-in-out both;
+}
+.brooch-seal[data-phase=closed] .brooch-jewel {visibility: hidden}
+.brooch-seal[data-phase=opening] .brooch-pin,
+.brooch-seal[data-phase=opening] .brooch-stone {
+  animation: brooch-fold calc(350ms * var(--pace,1)) ease-in-out calc(1050ms * var(--pace,1)) reverse both;
+}
+.brooch-seal[data-phase=opening] .brooch-stone {animation-name: brooch-quench}
+@keyframes brooch-polish {
+  0% {opacity: 0; transform: translateX(-64px)}
+  22%, 78% {opacity: .93}
+  100% {opacity: 0; transform: translateX(64px)}
+}
+@keyframes brooch-fold {
+  0%, 9% {opacity: 1; transform: rotate(var(--brooch-angle))}
+  56% {transform: rotate(0deg) scale(.92)}
+  64% {opacity: 1; transform: rotate(0deg) scale(.92)}
+  94%, 100% {opacity: 0; transform: rotate(0deg) scale(.04)}
+}
+@keyframes brooch-quench {
+  0% {opacity: 1; transform: scale(1)}
+  53% {opacity: 1; transform: scale(1.1); filter: brightness(1.45)}
+  86%, 100% {opacity: 0; transform: scale(.1)}
+}
+@keyframes brooch-spark {
+  0%, 54% {opacity: 0; transform: scale(.1)}
+  73% {opacity: 1; transform: scale(1)}
+  100% {opacity: 0; transform: scale(.05)}
+}
+.brooch-jewel.chased {position:relative}
+.chased .brooch-pin, .chased .brooch-stone, .chased .brooch-flash {
+  position:absolute;
+  display:block;
+  transform-origin:center;
+}
+.chased .brooch-pin {left:22px;top:-3px;width:12px;height:62px}
+.chased .brooch-stone {
+  left:16px;top:16px;width:24px;height:24px;
+  filter:drop-shadow(0 .7px .75px #1b0b02bb);
+}
+.chased canvas,.cut-amber {position:absolute;inset:0;display:block;width:100%;height:100%}
+.chased .brooch-flash {
+  inset:8px;
+  clip-path:polygon(50% 0,56% 42%,94% 50%,56% 58%,50% 100%,44% 58%,6% 50%,44% 42%);
+  background:#fff6d9;
+}
+.amber-fire {transform:translate(calc(-4px * var(--light-x,0)),calc(-4px * var(--light-y,0)))}
+.amber-window {transform:translate(calc(5px * var(--light-x,0)),calc(4px * var(--light-y,0)))}
+.amber-flare {transform:translate(calc(8px * var(--light-x,0)),calc(6px * var(--light-y,0)))}
+.cut-amber {transition:filter .24s ease-out}
+.brooch-seal[data-phase=idle]:is(:hover,:focus-visible) .cut-amber {
+  filter:brightness(1.12) drop-shadow(0 0 1.4px #ffb3369c);
+}

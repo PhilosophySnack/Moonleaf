@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.command text eol=lf
+*.glb binary
+*.bin binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.wav binary
+*.webp binary

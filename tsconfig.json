@@ -1,0 +1,71 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "vite/client",
+      "react",
+      "react-dom"
+    ],
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "@engine/*": [
+        "packages/engine/src/*"
+      ],
+      "@renderer/*": [
+        "packages/renderer-three/src/*"
+      ],
+      "@contracts": [
+        "packages/contracts/src/index.ts"
+      ],
+      "@contracts/*": [
+        "packages/contracts/src/*"
+      ],
+      "@ui/*": [
+        "packages/ui/src/*"
+      ],
+      "@desktop/*": [
+        "apps/desktop/*"
+      ],
+      "@assets/*": [
+        "assets/*"
+      ],
+      "@characters/*": [
+        "characters/*"
+      ]
+    }
+  },
+  "include": [
+    "apps/desktop/renderer",
+    "apps/showcase",
+    "packages/ui",
+    "packages/engine",
+    "packages/contracts",
+    "packages/renderer-three",
+    "characters/**/*.ts",
+    "env.d.ts"
+  ],
+  "exclude": [
+    "**/*.worker.ts",
+    "node_modules",
+    "release",
+    "dist",
+    "**/node_modules"
+  ]
+}

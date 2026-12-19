@@ -1,0 +1,154 @@
+{
+  "id": "ginkgo",
+  "order": 0,
+  "name": {
+    "zh": "银杏",
+    "en": "Ginkgo"
+  },
+  "modes": [
+    "3D"
+  ],
+  "actions": {
+    "3D": [
+      "stand",
+      "ears",
+      "new",
+      "quick",
+      "rise",
+      "run",
+      "walk",
+      "idle",
+      "touch",
+      "stretch",
+      "belly",
+      "pickup",
+      "hen",
+      "loaf",
+      "sleep"
+    ]
+  },
+  "labels": {
+    "groom": {
+      "zh": "洗脸",
+      "en": "Wash face"
+    },
+    "greet": {
+      "zh": "摆尾问好",
+      "en": "Wave tail"
+    },
+    "rise": {
+      "zh": "起身",
+      "en": "Rise"
+    },
+    "stand": {
+      "zh": "静止站姿",
+      "en": "Standing"
+    },
+    "ears": {
+      "zh": "耳朵演示",
+      "en": "Listen"
+    },
+    "new": {
+      "zh": "慢坐",
+      "en": "Sit slowly"
+    },
+    "quick": {
+      "zh": "快坐",
+      "en": "Sit quickly"
+    },
+    "walk": {
+      "zh": "四肢慢走",
+      "en": "Slow walk"
+    },
+    "run": {
+      "zh": "循环疾跑",
+      "en": "Gallop"
+    },
+    "idle": {
+      "zh": "坐姿待机",
+      "en": "Seated idle"
+    },
+    "touch": {
+      "zh": "身体触碰",
+      "en": "Touch interaction"
+    },
+    "stretch": {
+      "zh": "伸懒腰",
+      "en": "Stretch"
+    },
+    "belly": {
+      "zh": "侧睡撒娇",
+      "en": "Belly rub"
+    },
+    "pickup": {
+      "zh": "拎起互动",
+      "en": "Pick up"
+    },
+    "hen": {
+      "zh": "母鸡蹲",
+      "en": "Crouch"
+    },
+    "loaf": {
+      "zh": "揣爪打盹",
+      "en": "Loaf"
+    },
+    "sleep": {
+      "zh": "入睡与唤醒",
+      "en": "Sleep and wake"
+    },
+    "gold": {
+      "zh": "平涂金眼",
+      "en": "Flat gold"
+    },
+    "amber": {
+      "zh": "轻琥珀眼",
+      "en": "Soft amber"
+    },
+    "upright": {
+      "zh": "居中 · 直坐起手",
+      "en": "Upright"
+    },
+    "centered": {
+      "zh": "居中 · 俯身候键",
+      "en": "Leaning forward"
+    },
+    "teleport": {
+      "zh": "瞬移打字",
+      "en": "Scooting"
+    },
+    "original": {
+      "zh": "原作 · 白瓷粉键",
+      "en": "Original · Porcelain"
+    }
+  },
+  "inputModes": [
+    "3D"
+  ],
+  "eyeStyles": [
+    "amber",
+    "gold"
+  ],
+  "actionHints": {
+    "3D": {
+      "zh": "摸头、挠下巴或点尾巴都能互动。银杏扒在屏幕边上时，偶尔会打瞌睡。轻点叫醒它，抓住头或爪往里拖就能拎回来。",
+      "en": "Stroke Ginkgo’s head or chin, or tap her tail. Drag her to a screen edge and she may doze there. Tap to wake her, or pull her head or paws inward to pick her up."
+    }
+  },
+  "defaultMode": "3D",
+  "edgePeek": true,
+  "typingStyles": {
+    "3D": [
+      "upright",
+      "centered",
+      "teleport"
+    ]
+  },
+  "deskFinishes": {
+    "3D": [
+      "original",
+      "pollen",
+      "sage",
+      "ink"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.desktop.json",
+  "compilerOptions": {
+    "lib": [
+      "ES2023",
+      "DOM"
+    ]
+  },
+  "include": [
+    "apps/desktop/preload"
+  ]
+}

@@ -1,0 +1,11 @@
+
+.edge-review{box-sizing:border-box;width:min(930px,100%);margin:auto;padding:clamp(12px,3vw,34px);font:15px/1.5 system-ui,sans-serif;color:#3a3330}
+.edge-review header,.edge-review footer,.edge-choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.edge-review header,.edge-review footer{justify-content:space-between}
+.edge-review h1{font-size:22px;margin:0;font-weight:600}
+.edge-board{position:relative;overflow:hidden;height:clamp(270px,66vh,600px);background:#f3ecdf;margin:14px 0;border:1px solid #c5b9a8}
+.edge-pet{position:absolute;touch-action:none;cursor:grab;user-select:none}.edge-pet:active{cursor:grabbing}
+.edge-pet .pet-stage{width:100%;height:100%}
+.edge-review p{margin:0;color:#615751}
+.edge-review button{background:#fffbf5;border:1px solid #beafa4;border-radius:6px;padding:5px 10px;color:inherit;cursor:pointer}
+.edge-review button[aria-pressed=true]{background:#473d38;color:#fff}

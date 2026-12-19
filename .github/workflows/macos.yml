@@ -1,0 +1,117 @@
+name: macOS 测试包
+on:
+  workflow_dispatch:
+    inputs:
+      architecture:
+        description: 选择 Mac 机型
+        type: choice
+        required: true
+        default: both
+        options:
+          - both
+          - arm64
+          - x64
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: macOS / ${{ matrix.arch }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'macos-15' || 'macos-15-intel' }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON(inputs.architecture == 'arm64' && '["arm64"]' || inputs.architecture == 'x64' && '["x64"]' || '["arm64","x64"]') }}
+    env:
+      ARCH: ${{ matrix.arch }}
+    outputs:
+      needs_rosetta: ${{ steps.smoke.outputs.needs_rosetta }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check native tools and install locked dependencies
+        run: |
+          test "$(node -p 'process.arch')" = "$ARCH"
+          xcrun --find swiftc
+          npm ci --no-audit --no-fund
+      - name: Type check, test and build
+        run: npm run verify
+      - name: Package the app and verify both executables
+        run: |
+          node scripts/package.mjs
+          version="$(node -p "require('./package.json').version")"
+          app="release/darwin-$ARCH/银月猫典-$version/银月猫典.app"
+          binary="$app/Contents/MacOS/银月猫典"
+          helper="$app/Contents/Resources/native/context"
+          cpu="$ARCH"
+          if [[ "$ARCH" == x64 ]]; then cpu=x86_64; fi
+          minimum="$(plutil -extract LSMinimumSystemVersion raw "$app/Contents/Info.plist")"
+          for executable in "$binary" "$helper"; do
+            test -x "$executable"
+            echo "$executable: $(lipo -archs "$executable")"
+            lipo "$executable" -verify_arch "$cpu"
+            target="$(xcrun vtool -show-build "$executable" | awk '$1=="minos" {print $2}')"
+            echo "Deployment target $target (bundle minimum $minimum)"
+            test "$target" = "$minimum"
+          done
+          echo "APP=$app" >> "$GITHUB_ENV"
+          echo "PACKAGE=Moonleaf-$version-macOS-$ARCH" >> "$GITHUB_ENV"
+      - name: Start native app and check both cats
+        id: smoke
+        timeout-minutes: 5
+        run: node scripts/smoke-desktop.mjs "$APP/Contents/MacOS/银月猫典"
+      - name: Preserve app permissions and symlinks in the ZIP
+        run: |
+          mkdir -p output
+          ditto -c -k --keepParent "$APP" "output/$PACKAGE.zip"
+          ditto -x -k "output/$PACKAGE.zip" "$RUNNER_TEMP/unpacked"
+          codesign --verify --strict --deep "$RUNNER_TEMP/unpacked/银月猫典.app"
+          cd output
+          shasum -a 256 "$PACKAGE.zip" > "$PACKAGE.zip.sha256"
+          shasum -a 256 -c "$PACKAGE.zip.sha256"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.PACKAGE }}
+          path: output/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+
+  intel-render:
+    name: Render Intel app on Apple silicon
+    needs: build
+    if: needs.build.outputs.needs_rosetta == 'true'
+    runs-on: macos-15
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: Moonleaf-*-macOS-x64
+          path: output
+          merge-multiple: true
+      - name: Verify Intel ZIP and launch it through Rosetta
+        env:
+          APP_ARCH: x64
+        run: |
+          test "$(uname -m)" = arm64
+          test "$(arch -x86_64 /usr/bin/uname -m)" = x86_64
+          npm ci --ignore-scripts --no-audit --no-fund
+          (cd output && shasum -a 256 -c *.sha256)
+          ditto -x -k output/*-macOS-x64.zip "$RUNNER_TEMP/intel"
+          app="$RUNNER_TEMP/intel/银月猫典.app"
+          codesign --verify --strict --deep "$app"
+          node scripts/smoke-desktop.mjs "$app/Contents/MacOS/银月猫典"

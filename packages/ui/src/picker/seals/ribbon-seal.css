@@ -1,0 +1,74 @@
+.ml-ribbon-seal, .ml-ribbon-mini {
+  display:block;
+  width:56px;
+  height:112px;
+  padding:0;
+  border:0;
+  background:transparent;
+  flex:none;
+  overflow:visible;
+  position:relative;
+}
+.ml-ribbon-mini {height:56px;pointer-events:none;overflow:hidden}
+.ml-ribbon-pull {clip-path:inset(0 -20px -12px);position:relative;z-index:1}
+.ml-ribbon-seal::after {content:"";position:absolute;inset:-3px 0 -1px 0}
+.ml-ribbon-seal {clip-path:inset(-8px -20px -12px)}
+.ml-ribbon-seal:enabled {cursor:pointer}
+.ml-ribbon-seal:disabled {pointer-events:none;opacity:1}
+.ml-ribbon-seal:focus-visible {outline:2px solid #9a91c2;outline-offset:2px;border-radius:16px}
+.ml-ribbon-pull, .ml-ribbon-art {
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.ml-ribbon-art {
+  overflow:visible;
+  filter:drop-shadow(0 1px 1px #1e182984) drop-shadow(0 3px 4px #20182a44);
+  position:relative;width:56px;height:112px;
+}
+.set-chain,.set-chain .ml-ribbon-art {height:128px}
+.ml-ribbon-mini .ml-ribbon-art {margin-top:-69px;height:128px;scale:.89;transform-origin:28px 98px}
+.silver-chain {display:block;position:absolute;left:0;top:0;width:56px;height:90px}
+.chain-eye {
+  position:absolute;left:17px;top:-6px;width:22px;height:14.7px;
+  filter:drop-shadow(0 .8px .65px #0e091ad9);
+  pointer-events:none;
+}
+.chain-eye canvas {display:block;width:100%;height:100%}
+.ml-ribbon-seal[data-phase=closing] .chain-eye {
+  animation:eyelet-hide calc(120ms * var(--pace,1)) ease-in calc(400ms * var(--pace,1)) both;
+}
+.ml-ribbon-seal[data-phase=opening] .chain-eye {
+  animation:eyelet-hide calc(125ms * var(--pace,1)) ease-out calc(980ms * var(--pace,1)) reverse both;
+}
+@keyframes eyelet-hide {
+  from {opacity:1;transform:scale(1)}
+  to {opacity:0;transform:scale(.55)}
+}
+.silver-paw,.silver-paw canvas {display:block;width:100%;height:100%}
+.silver-paw {position:absolute;left:0;top:60px;width:56px;height:50px;transform-origin:28px 4px}
+.paw-jewel {
+  position:absolute;left:25.84px;top:30.2px;width:3.6px;height:3.6px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at calc(32% + var(--light-x,0)*18%) calc(25% + var(--light-y,0)*14%),white 0 9%,#fff9 13%,transparent 37%),
+    radial-gradient(ellipse at 68% 80%,#fffde6 1%,#b9e6ff88 26%,transparent 51%),
+    conic-gradient(#8694bd,#eef1ff 11%,#656f90 12%,#eef8ff 24%,#99acc7 25%,#a0cff6 36%,#fff 37%,#91a6ca 60%,#4f658c 61%,#b8dfec 75%,#56648c 76%,#8694bd);
+}
+.ml-ribbon-seal[data-phase=closing] .ml-ribbon-art {
+  animation:ml-ribbon-retract calc(500ms * var(--pace,1)) cubic-bezier(.52,.03,.82,.52) both;
+}
+.ml-ribbon-seal[data-phase=closed] {visibility:hidden}
+.ml-ribbon-seal[data-phase=opening] .ml-ribbon-art {
+  animation:ml-ribbon-retract calc(350ms * var(--pace,1)) cubic-bezier(.65,0,.76,.22) calc(1050ms * var(--pace,1)) reverse both;
+}
+@keyframes ml-ribbon-retract {
+  0% {transform:translateY(0)}
+  14% {transform:translateY(1px)}
+  100% {transform:translateY(-137px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .ml-ribbon-seal[data-phase=closing] .ml-ribbon-art, .ml-ribbon-seal[data-phase=opening] .ml-ribbon-art {animation:none}
+  .ml-ribbon-seal[data-phase=closing] {visibility:hidden}
+}
