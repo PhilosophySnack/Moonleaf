@@ -4,13 +4,36 @@
 
 ![琥珀眼的银杏敲着键盘，黄月用小爪子点鼠标](.github/preview/companions.webp)
 
-## 下载
+## 下载与安装
+
+### 让 AI 帮你安装（推荐）
+
+如果你在 Windows 电脑上使用 **Codex、Claude Code 或 DeepSeek Harness**，把下面这段话发给有权限操作本机的助手即可。
+
+```text
+请按这份指南安装并启动银月猫典，创建桌面快捷方式。已有安装请直接使用，保留设置和存档。
+https://github.com/PhilosophySnack/Moonleaf/blob/main/INSTALL.md
+```
+
+助手会按 [AI 安装指南](INSTALL.md) 下载并核对官方正式版。遇到 Windows 安全提示时，它会停下来请你确认。
+
+### 手动下载安装
 
 **[下载 Windows 64 位版 · v0.1.19（ZIP）](https://github.com/PhilosophySnack/Moonleaf/releases/download/v0.1.19/Moonleaf-0.1.19-Windows-x64.zip)**　·　[版本记录与校验文件](https://github.com/PhilosophySnack/Moonleaf/releases)
 
 把压缩包完整解压到一个单独的可写文件夹，双击 `银月猫典.exe`。请保留文件夹里的配套文件。macOS 版暂未发布。
 
-本版尚无 Windows 发布者签名，首次运行可能出现 SmartScreen 提示。请核对下载来源和版本页的 SHA-256 校验值。
+<details>
+<summary>看到「Windows 已保护你的电脑」或应用被阻止，怎么办？</summary>
+
+当前版本尚无 Windows 发布者签名，两种安装方式都可能遇到系统提示。请先确认 ZIP 来自 [官方发布页](https://github.com/PhilosophySnack/Moonleaf/releases)，并[核对 SHA-256 校验值](INSTALL.md#核对下载文件)。
+
+- **SmartScreen 提示无法识别应用**　点「更多信息」，核对文件名为 `银月猫典.exe`。确认来源可信、校验一致且愿意继续时，可选择「仍要运行」（如果有此选项）。
+- **Windows 11 智能应用控制阻止运行**　[微软目前不支持为单个应用放行](https://support.microsoft.com/zh-cn/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)。请保留系统保护，可在 [Issues](https://github.com/PhilosophySnack/Moonleaf/issues) 反馈提示内容。
+
+如果校验不一致或安全软件明确报告威胁，请停止运行。
+
+</details>
 
 ## 和猫咪见面
 
