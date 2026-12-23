@@ -179,6 +179,28 @@ function CatPicker({catalog, language, closeStyle = 'star', desktop, run, t, ins
       </p>
       {showBook ? <Spellbook count={Math.min(pageSize, catalog.length)}>{fan}</Spellbook> : <div className="plain-picker">{fan}</div>}
       {showBook && seal}
+      {desktop && !inspect && revealed && !folding && (
+        <button type="button" className="lounge-key" disabled={dragging}
+          aria-label={t('winterTitle')} onClick={()=>{
+            if(!busy.current && !pointer.current.press)void host?.scene('visit','winter')
+          }}>
+          <svg viewBox="0 0 64 40" width="29" height="20" aria-hidden="true" fill="none">
+            <defs><linearGradient id="key-brass" x1="0%" y1="0%" x2="25%" y2="100%">
+              <stop stopColor="#b77e30"/><stop offset=".3" stopColor="#fae0a0"/>
+              <stop offset=".5" stopColor="#fffad2"/><stop offset=".72" stopColor="#bc893c"/><stop offset="1" stopColor="#f8cf80"/>
+            </linearGradient></defs>
+            <g transform="rotate(-14 32 20)" stroke="url(#key-brass)" strokeWidth="3" strokeLinejoin="round">
+              <path d="M28 19C30 14 23 9 19 11C15 3 6 8 9 14C1 16 1 25 9 26C6 34 16 37 19 29C26 32 30 25 28 21L32 21V19Z"/>
+              <circle cx="16.5" cy="20" r="5" strokeWidth="1.5"/>
+              <path d="M31 20H61M41 20V28H47V25H52V30H57V20M33 15V25M37 16V24" strokeWidth="3.5"/>
+            </g>
+          </svg>
+          {t('winterTitle')}<span aria-hidden="true">✦</span>
+          <span className="lounge-peek" aria-hidden="true">
+            <strong>{t('winterLight')}</strong>{t('winterIntro')}
+          </span>
+        </button>
+      )}
       {catalog.length > pageSize && (
         <nav className="pages" aria-label={t('cards')}>
           <button disabled={page === 0} aria-label={t('previousCats')} onClick={() => setPage(page - 1)}>‹</button>

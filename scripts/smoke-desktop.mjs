@@ -40,11 +40,20 @@ async function check(software=false){
     // The first translated launch can take over three minutes on a hosted Mac.
     const translated=process.platform==='darwin' && process.arch==='arm64' && info.arch==='x64'
     const deadline=Date.now()+(translated?300000:180000)
-    let panelChecked=false, last=''
+    let panelChecked=false, added=false, last=''
     while(Date.now()<deadline){
       const views=app.windows()
       const panel=views.find(p=>p.url().endsWith('view=panel'))
       const pets=views.filter(p=>p.url().endsWith('view=pet'))
+      // The desktop starts with Huangyue alone, even with two pets in the fixture.
+      if(panel && !added && pets.length===1){
+        await panel.locator('[data-cat-picker]:visible').first().waitFor({timeout:90000})
+        const ids=await panel.evaluate(async()=>(await window.petHost.init()).roster.pets.map(p=>p.cat))
+        assert.deepEqual(ids,['huangyue'])
+        await panel.evaluate(()=>window.petHost.roster('add','ginkgo'))
+        added=true
+        continue
+      }
       if(panel && pets.length===names.length){
         if(!panelChecked){
           await panel.locator('[data-cat-picker]:visible').first().waitFor({timeout:90000})

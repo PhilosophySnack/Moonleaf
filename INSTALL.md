@@ -23,7 +23,7 @@
 手动核对时，打开 ZIP 所在文件夹，在地址栏输入 `powershell` 并回车。运行以下命令，将文件名换成实际下载的 ZIP 文件名。
 
 ```powershell
-(Get-FileHash -LiteralPath '.\Moonleaf-0.1.19-Windows-x64.zip' -Algorithm SHA256).Hash
+(Get-FileHash -LiteralPath '.\Moonleaf-0.1.22-Windows-x64.zip' -Algorithm SHA256).Hash
 ```
 
 用记事本打开对应的 `.sha256` 文件进行比对。校验一致说明文件与发布包相符。随附的 `.sig` 由桌宠内置更新器使用，无需双击。

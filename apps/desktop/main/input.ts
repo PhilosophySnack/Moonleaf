@@ -20,6 +20,7 @@ export function createDesktopInput(services: InputServices) {
   const { panel, pets, manifest } = services
   let context: HostContext = inactiveContext()
   let hidden = false
+  let sceneFocused = false
   let heldCaps: string[] = []
   let lastCursor: Point | undefined
   let systemActive = false
@@ -57,7 +58,7 @@ export function createDesktopInput(services: InputServices) {
   }
 
   function broadcastContext(avoidFullscreen: boolean) {
-    const hide = avoidFullscreen && context.fullscreen
+    const hide = sceneFocused || (avoidFullscreen && context.fullscreen)
     if (hide !== hidden) {
       hidden = hide
       for (const pet of pets.values()) pet.visibility()
@@ -166,6 +167,11 @@ export function createDesktopInput(services: InputServices) {
 
   return {
     observe, publishPointer, initialState, fromPanel,
+    setSceneFocus(value:boolean, avoidFullscreen:boolean) {
+      if (sceneFocused===value) return
+      sceneFocused=value
+      broadcastContext(avoidFullscreen)
+    },
     get context() { return context },
     hidden: () => hidden,
     stop: () => stopMonitor?.()

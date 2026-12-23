@@ -4,6 +4,7 @@ import type { Edge, InputEvent, PetRenderState, Settings } from '../../../packag
 import * as platform from './platform.ts'
 import type { DesktopSession } from './session.ts'
 import type { UpdateAction } from '../../../packages/contracts/src/updates.ts'
+import type { SceneCommand } from '../../../packages/contracts/src/scenes.ts'
 import { matches, type SenderEvent } from './windows.ts'
 
 async function runCommand(id: Exclude<HostCommand, 'panel'>) {
@@ -48,20 +49,30 @@ export function hookIPC(session: DesktopSession) {
     if (operation === 'close') picker.showPanel()
   })
 
-  ipcMain.handle('pet:init', (event): HostInit | undefined => {
+  ipcMain.handle('pet:init', async (event): Promise<HostInit | undefined> => {
     if (picker.fromPicker(event)) {
       return { prefs: session.prefs, context: input.context, platform: process.platform }
     }
     const pet = fromPet(event)
     if (!pet && !fromPanel(event)) return
+    if (!pet) await session.scenes.ready
     return {
       prefs: pet?.settings ?? session.prefs,
       dockEdge: pet?.edge ?? null,
       platform: process.platform,
       packaged: app.isPackaged,
       update: pet ? undefined : session.updates.state,
+      scenes: pet ? undefined : session.scenes.state(),
       roster: pet ? undefined : session.roster(),
       ...input.initialState(pet)
+    }
+  })
+
+  ipcMain.handle('pet:scene', (event, command: SceneCommand, id: string) => {
+    if (fromPanel(event)) return session.scenes.action(command,id)
+    if (command==='visit' && picker.fromPicker(event)) {
+      picker.showPanel()
+      void session.scenes.action(command,id)
     }
   })
 

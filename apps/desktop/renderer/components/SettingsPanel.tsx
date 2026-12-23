@@ -17,6 +17,7 @@ import {Button, Toggle} from './PanelControls'
 import {PanelSlots} from './controls'
 import RangeRow from './RangeRow'
 import UpdatePanel from './UpdatePanel'
+import ScenePanel from './ScenePanel'
 
 const host = window.petHost
 const interactive = [
@@ -350,6 +351,7 @@ export default function SettingsPanel(panel: PanelProps) {
             <PanelTabs t={t} showUpdate={panel.showUpdate} unread={panel.update?.unread} panes={{
               appearance:<Appearance panel={panel} />,
               interact:<Interact panel={panel} />,
+              scenes:<ScenePanel t={t} initial={info?.scenes} />,
               system:<System panel={panel} />
             }} />
           </PanelSlots.Provider>

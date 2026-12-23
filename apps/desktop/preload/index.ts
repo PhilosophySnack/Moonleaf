@@ -8,6 +8,7 @@ const host: PetHost = {
   roster: (operation, id) => ipcRenderer.invoke('pet:roster', operation, id),
   command: id => ipcRenderer.invoke('pet:command', id),
   update: action => ipcRenderer.invoke('pet:update', action),
+  scene: (action, id) => ipcRenderer.invoke('pet:scene', action, id),
   input: (event, petId) => ipcRenderer.send('pet:input', event, petId),
   panelDrag: phase => ipcRenderer.send('panel:drag', phase),
   drag: phase => ipcRenderer.send('pet:drag', phase),

@@ -19,7 +19,7 @@ https://github.com/PhilosophySnack/Moonleaf/blob/main/INSTALL.md
 
 ### 手动下载安装
 
-**[下载 Windows 64 位版 · v0.1.19（ZIP）](https://github.com/PhilosophySnack/Moonleaf/releases/download/v0.1.19/Moonleaf-0.1.19-Windows-x64.zip)**　·　[版本记录与校验文件](https://github.com/PhilosophySnack/Moonleaf/releases)
+**[下载 Windows 64 位版 · v0.1.22（ZIP）](https://github.com/PhilosophySnack/Moonleaf/releases/download/v0.1.22/Moonleaf-0.1.22-Windows-x64.zip)**　·　[版本记录与校验文件](https://github.com/PhilosophySnack/Moonleaf/releases)
 
 把压缩包完整解压到一个单独的可写文件夹，双击 `银月猫典.exe`。请保留文件夹里的配套文件。macOS 版暂未发布。
 
@@ -46,6 +46,18 @@ https://github.com/PhilosophySnack/Moonleaf/blob/main/INSTALL.md
 - **互动**　摸摸头、挠挠下巴，或者把猫咪拖到屏幕边缘，看它探出头来。
 - **外观**　调整猫咪大小，挑选登场动效，还能给魔法书换上银链书签。
 - **更新**　桌宠默认每天向 GitHub 检查一次新版本。点开猫咪送来的信，选择「更新并重启」才会下载和安装。可在「系统 → 版本与更新」关闭自动检查或手动检查。
+
+## 冬日客厅
+
+![冬夜客厅窗边的音箱、圣诞树和雪地里的蓝色警亭](assets/winter-lounge.webp)
+
+打开「场景 → 冬日客厅」，点击「下载场景」即可安装。客厅单独下载约 25.36 MB，安装后约 25.99 MB。如果你用过旧版客厅，点击「更新客厅」即可替换旧资源，音箱留言和偏好设置仍保存在本机。
+
+也可以[下载冬日客厅离线包](https://github.com/PhilosophySnack/Moonleaf/releases/download/v0.1.22/Winter-Browser.zip)，在「场景」里选择「从本地安装」。在桌宠内安装时直接选择 ZIP，想单独体验时则解压后用新版 Chrome 或 Edge 打开 `index.html`。浏览器和桌宠分别保存个人留言。
+
+从魔法书的钥匙、猫咪右键菜单或托盘都能进入客厅。等场景生成后，坐在沙发上听歌，或者打开房门，走到雪地里的蓝色警亭。也可以在操作手册中选择「自动体验」。点击「回到桌面」就能回到桌宠。
+
+警亭与控制室为粉丝非官方作品。客厅保留 Kevin MacLeod 的四首圣诞音乐录音，曲目、来源和许可见音箱中的「曲目与署名」。
 
 ## 许可协议
 

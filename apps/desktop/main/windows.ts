@@ -3,6 +3,7 @@ import {
   type BrowserWindowConstructorOptions, type IpcMainEvent, type IpcMainInvokeEvent, type Point
 } from 'electron'
 import fs from 'node:fs'
+import { sceneScheme } from './scenes/window.ts'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { HostEvent } from '../../../packages/contracts/src/host.ts'
@@ -13,6 +14,9 @@ const viewURL = (view: View) => 'pet://local/index.html?view=' + view
 
 export function registerScheme() {
   protocol.registerSchemesAsPrivileged([{
+    scheme: sceneScheme,
+    privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true }
+  }, {
     scheme: 'pet',
     privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true }
   }])

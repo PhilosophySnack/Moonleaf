@@ -147,6 +147,35 @@
   .cat-picker:not(.inspect-picker) .card-slot{animation:none!important}
 }
 .cat-picker .pages{position:absolute;bottom:5%;display:flex;gap:14px}
+.cat-picker .lounge-key{
+  position:absolute;left:calc(50% - var(--leaf) * .60);top:calc(var(--book-y) + var(--leaf) * .762);
+  translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:7px 14px 9px;border:0;border-radius:0 0 10px 10px;color:#f8dfb5;cursor:pointer;
+  font:600 14px/1.4 Georgia,"Songti SC",SimSun,serif;letter-spacing:.065em;white-space:nowrap;
+  background:repeating-linear-gradient(83deg,#ffffff09 0 1px,transparent 1px 3px),linear-gradient(97deg,#101e30,#354455 27%,#202f43 70%,#142134);
+  box-shadow:0 4px 8px #33303638,inset 0 -2px 2px #030e20b8,inset 0 6px 6px #080914b0;
+}
+.cat-picker .lounge-key:before{content:"";position:absolute;inset:0 4px 4px;border:1px solid #bca476c2;border-top:0;border-radius:0 0 7px 7px}
+.cat-picker .lounge-key svg{filter:drop-shadow(0 1px 1px #0008)}
+.cat-picker .lounge-key span{font:11px serif}
+.cat-picker .lounge-key:hover{color:#fff1c0}
+.lounge-key .lounge-peek{
+  position:absolute;top:calc(100% + 10px);left:50%;translate:-50% 0;width:222px;min-height:90px;padding:13px 12px 12px 100px;
+  background:linear-gradient(115deg,#fff3d9,#fffaf0 60%,#f7e7cb);border:1px solid #e5cda5;border-radius:9px;
+  color:#745638;box-shadow:inset 0 0 0 3px #fff1da,inset 0 0 0 4px #ccac79,0 6px 18px #45352444;
+  font:12px/1.5 system-ui,sans-serif;text-align:left;white-space:normal;letter-spacing:0;visibility:hidden;pointer-events:none;
+}
+.lounge-key .lounge-peek::before{
+  content:"";position:absolute;inset:10px auto 10px 10px;width:80px;border-radius:4px;
+  background:#352729 url('@assets/winter-lounge.webp') center/cover;box-shadow:0 0 0 1px #af894d;
+}
+.lounge-peek strong{display:block;font:600 15px/1.4 Georgia,"Songti SC",SimSun,serif;margin-bottom:5px}
+@media(min-height:670px) and (min-width:450px){
+  .lounge-key:is(:hover,:focus-visible) .lounge-peek{visibility:visible}
+}
+.cat-picker.with-book .lounge-key{animation:seal-appear 180ms ease-out calc(var(--float-start) - 330ms) backwards}
+.cat-picker:not(.with-book) .lounge-key{border-radius:10px;top:calc(50% + var(--leaf) * .55)}
+@media(max-width:535px){.cat-picker .lounge-key{font-size:12px;gap:4px;padding-inline:8px}}
 .cat-picker .pages button{width:34px;height:34px;font-size:20px}.cat-picker .pages button:disabled{visibility:hidden}
 
 /* The chain hangs from the projected page edge. Reserve room for the

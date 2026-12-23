@@ -1,4 +1,5 @@
 export type * from './host.ts'
+export type * from './scenes.ts'
 export type * from './updates.ts'
 export type * from './core.ts'
 import type {CatManifest,CharacterSession} from './core.ts'

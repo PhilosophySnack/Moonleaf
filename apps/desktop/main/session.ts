@@ -14,6 +14,7 @@ import * as platform from './platform.ts'
 import { loadCatalog, openProfile } from './profiles.ts'
 import { createPicker, send, windowFor } from './windows.ts'
 import { desktopUpdates } from './updates/desktop.ts'
+import { sceneLibrary } from './scenes/library.ts'
 
 export function createSession() {
   const catalog = loadCatalog()
@@ -46,6 +47,9 @@ export function createSession() {
       movePlacement(cursor)
     }
   })
+
+  const scenes = sceneLibrary(panel, picker.showPanel, () => prefs.language==='en',
+    value => { if(!shuttingDown) input.setSceneFocus(value,prefs.avoidFullscreen) }, () => shuttingDown)
 
   function manifest(cat: string) {
     const installed = catalog.find(item => item.id === cat)
@@ -98,6 +102,8 @@ export function createSession() {
     tray.setToolTip(zh ? productName : productNameEn)
     tray.setContextMenu(Menu.buildFromTemplate([
       { label: zh ? '打开设置' : 'Open settings', click: picker.showPanel },
+      { label: zh ? '去冬日客厅' : 'Visit Winter Lounge', click: () => void scenes.action('visit','winter') },
+      { label: zh ? '管理场景' : 'Manage scenes', click: () => scenes.show('') },
       { type: 'separator' },
       { label: zh ? '退出桌宠' : 'Quit pet', click: () => app.quit() }
     ]))
@@ -146,6 +152,10 @@ export function createSession() {
             finishRoster(pet)
             picker.showPanel()
           }
+        },
+        {
+          label: zh ? '去冬日客厅' : 'Visit Winter Lounge',
+          click: () => void scenes.action('visit','winter')
         },
         {
           label: zh ? '收起这只猫' : 'Put this cat away',
@@ -289,6 +299,7 @@ export function createSession() {
 
   function stop() {
     shuttingDown = true
+    scenes.stop()
     updates.stop()
     save()
     input.stop()
@@ -296,7 +307,7 @@ export function createSession() {
   }
 
   return {
-    panel, picker, bySender, input, start, stop, activePet, roster, manifest, updates,
+    panel, picker, bySender, input, start, stop, activePet, roster, manifest, updates, scenes,
     setting, rosterAction, finishRoster,
     get prefs() { return prefs },
     get shuttingDown() { return shuttingDown }

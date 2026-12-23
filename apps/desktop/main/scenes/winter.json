@@ -1,0 +1,11 @@
+{
+  "archive": "Winter-Browser.zip",
+  "tag": "v0.1.22",
+  "flat": true,
+  "sha256": "61ca44a39a427e8c60ca4a5125b0fd55b419e776fa3102921cf061d621a52d21",
+  "bytes": 25363410,
+  "expanded": 25987155,
+  "hashes": {
+    "index.html": "4d57efbef25860f80635eb831c43cf564a54ebfc73591ec6f7896824a73639fe"
+  }
+}

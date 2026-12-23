@@ -3,7 +3,7 @@ type Profile=Pick<Settings,'mode'|'eyeStyle'|'followEyes'|'keyboard'|'typingStyl
 type Catalog=readonly CatManifest[]
 
 export const defaults:Readonly<Settings> = Object.freeze({
-  cat: '', desktopInput:true, typingStyle:'', deskFinish:'', eyeStyle:'', followEyes:true, keyboard: 'pollen', scale: 100, mode: '3D',
+  cat: 'huangyue', desktopInput:true, typingStyle:'', deskFinish:'', eyeStyle:'', followEyes:true, keyboard: 'pollen', scale: 100, mode: '3D',
   uiVolume: 30, petVolume: 45, language: 'zh', bookCloseStyle: 'star', catLoadingStyle: 'circle', onTop: true,
   avoidFullscreen: true, autoStart: false
 })
@@ -17,9 +17,22 @@ export function typingChoices(cat:Pick<CatManifest,'typingStyles'>,mode:string){
 export function eyeStyleFor(cat:Pick<CatManifest,'eyeStyles'>, requested='') {
   return cat.eyeStyles?.includes(requested) ? requested : (cat.eyeStyles?.[0] ?? '')
 }
+function defaultCat(catalog:Catalog) {
+  return catalog.find(cat => cat.id === defaults.cat) ?? catalog[0]
+}
+
+// Select before creating windows so extra pets never start loading their models.
+// An explicitly empty desktop stays empty after the last pet is put away.
+export function startupRoster<T extends {cat?:string; id?:string}>(catalog:Catalog, saved:readonly T[], activeId?:string|null) {
+  if (!saved.length) return []
+  const cat = defaultCat(catalog).id
+  const matches = saved.filter(pet => pet?.cat === cat)
+  return [matches.find(pet => pet.id === activeId) ?? matches[0] ?? {cat}]
+}
+
 export function normalize(raw:Partial<Settings>|null|undefined, catalog:Catalog): Settings {
   const base:Settings = {...defaults}
-  const cat = catalog.find(c => c.id === raw?.cat) || catalog[0]
+  const cat = catalog.find(c => c.id === raw?.cat) ?? defaultCat(catalog)
   if (!cat) throw Error('Missing character manifests')
   base.cat = cat.id
   if (raw?.language === 'en' || raw?.language === 'zh') base.language = raw.language

@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import type { CatManifest, Settings } from '../../../packages/contracts/src/core.ts'
 import { readManifest } from '../../../packages/contracts/src/manifest.ts'
-import { profileVersion, restorePreferences } from '../../../packages/engine/src/settings.ts'
+import { profileVersion, restorePreferences, startupRoster } from '../../../packages/engine/src/settings.ts'
 import type { PetRecord } from './pet-window.ts'
 
 interface SavedProfile {
@@ -52,8 +52,9 @@ export function openProfile(catalog: CatManifest[]) {
   const file = profilePath(app.getPath('userData'))
   const record = readProfile(file)
   const {prefs,profiles} = restorePreferences(catalog,record.version,record.settings,record.catProfiles)
-  const saved: Partial<PetRecord>[] = Array.isArray(record.pets) ? record.pets :
+  const previous = Array.isArray(record.pets) ? record.pets :
     [{ cat: prefs.cat, position: record.position, dockEdge: record.dockEdge }]
+  const saved: Partial<PetRecord>[] = startupRoster(catalog, previous, record.activeId)
 
   function save(settings: Settings, activeId: string | null, pets: PetRecord[]) {
     const active = pets.find(pet => pet.id === activeId)

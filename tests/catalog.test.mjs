@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {readManifest} from '../packages/contracts/src/manifest.ts'
-import {normalize,profileVersion,restorePreferences,typingChoices} from '../packages/engine/src/settings.ts'
+import {normalize,profileVersion,restorePreferences,startupRoster,typingChoices} from '../packages/engine/src/settings.ts'
 
 const dir=new URL('../characters/',import.meta.url)
 const catalog=readdirSync(dir,{withFileTypes:true}).filter(f=>f.isDirectory()).map(({name})=>
@@ -18,6 +18,18 @@ test('bundled characters share a valid manifest and all their controls have labe
     }
   }
   assert.equal(normalize({cat:'ginkgo'},catalog).eyeStyle,'amber')
+})
+
+test('startup loads Huangyue alone even when Ginkgo was selected at exit',()=>{
+  const ginkgo={id:'a',cat:'ginkgo',number:1}
+  const moon={id:'b',cat:'huangyue',number:1,position:[164,230],dockEdge:'left'}
+  const second={...moon,id:'c',number:2,position:[300,200]}
+  assert.equal(restorePreferences(catalog).prefs.cat,'huangyue')
+  assert.deepEqual(startupRoster(catalog,[ginkgo,moon],'a'),[moon])
+  assert.deepEqual(startupRoster(catalog,[moon,second],'c'),[second])
+  assert.deepEqual(startupRoster(catalog,[ginkgo]),[{cat:'huangyue'}])
+  assert.deepEqual(startupRoster(catalog,[]),[])
+  assert.deepEqual(startupRoster(catalog.filter(cat=>cat.id==='ginkgo'),[ginkgo,moon]),[ginkgo])
 })
 
 test('typing rotation is the default and fixed postures survive a profile round trip',()=>{

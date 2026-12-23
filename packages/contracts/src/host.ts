@@ -1,5 +1,6 @@
 import type { Box, Edge, HostContext, InputEvent, PetRenderState, Point, PointerInput, Roster, Settings } from './core.ts'
 import type { UpdateInfo, UpdateAction } from './updates.ts'
+import type { SceneInfo, SceneCommand } from './scenes.ts'
 
 export type RosterAction = 'activate' | 'remove' | 'add' | 'begin' | 'drop' | 'cancel'
 export type DragPhase = 'start' | 'move' | 'end' | 'cancel'
@@ -12,6 +13,7 @@ export interface HostInit {
   platform: string
   packaged?: boolean
   update?: UpdateInfo
+  scenes?: SceneInfo[]
   caps?: string[]
   roster?: Roster
   pointer?: PointerInput | null
@@ -22,6 +24,8 @@ export interface HostEventMap {
   update: UpdateInfo
   letter: Box | null
   viewUpdate: true
+  scenes: SceneInfo[]
+  viewScenes: string
   prefs: Settings
   context: HostContext
   roster: Roster
@@ -42,6 +46,7 @@ export interface PetHost {
   roster(operation: RosterAction, id?: string): Promise<void>
   command(id: HostCommand): Promise<void>
   update(action: UpdateAction): Promise<void>
+  scene(action: SceneCommand, id: string): Promise<void>
   input(event: InputEvent, petId?: string | null): void
   panelDrag(phase: DragPhase): void
   drag(phase: DragPhase): void

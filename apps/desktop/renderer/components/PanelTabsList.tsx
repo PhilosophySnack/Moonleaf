@@ -4,7 +4,7 @@ import {renderPanelDrops} from '@ui/panel-drops.js'
 import {styles} from './controls'
 import {scheduleTabSpray} from './tab-spray.ts'
 
-const tabs = ['appearance', 'interact', 'system'] as const
+const tabs = ['appearance', 'interact', 'scenes', 'system'] as const
 type PanelTab = typeof tabs[number]
 
 const spray = [
@@ -124,6 +124,21 @@ function TabBody({active, id, children}: {active:PanelTab, id:PanelTab, children
 export default function PanelTabs({t,panes,unread,showUpdate}:{t:Props['t'];panes:Record<PanelTab,ReactNode>;unread?:boolean;showUpdate:number}) {
   const [active,setActive]=useState<PanelTab>('appearance')
   const [jump,setJump]=useState(0)
+  const [sceneTarget,setSceneTarget]=useState<{id:string}>()
+  useEffect(()=>window.petHost?.subscribe((type,payload)=>{
+    if(type==='viewScenes'){
+      setActive('scenes')
+      setSceneTarget({id:payload})
+    }
+  }),[])
+  useLayoutEffect(()=>{
+    if(sceneTarget && active==='scenes'){
+      const panel=document.getElementById('panel-scenes')
+      const card=document.getElementById('scene-'+sceneTarget.id)
+      ;(card??panel)?.focus({preventScroll:true})
+      ;(card??panel)?.scrollIntoView({block:'nearest'})
+    }
+  },[sceneTarget])
   useLayoutEffect(()=>{
     if(showUpdate){setActive('system');setJump(n=>n+1)}
   },[showUpdate])

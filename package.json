@@ -3,7 +3,7 @@
   "productName": "银月猫典",
   "productNameEn": "Moonleaf",
   "private": true,
-  "version": "0.1.19",
+  "version": "0.1.22",
   "engines": {
     "node": ">=24.0.0"
   },

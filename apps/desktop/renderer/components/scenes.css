@@ -1,0 +1,33 @@
+.scene-heading,.scene-meta,.scene-actions,.scene-plain,.scene-state{display:flex;align-items:center}
+.scene-heading,.scene-meta,.scene-actions{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.scene-heading{margin:1px 0 13px}
+.group.scene-library .scene-heading h3{margin:0}
+.scene-heading span,.scene-meta{font-size:12px;color:#494d5c;font-variant-numeric:tabular-nums}
+.scene-card{outline:none;padding-bottom:2px}
+.scene-card+.scene-card{margin-top:18px;border-top:1px solid #74758440;padding-top:16px}
+.scene-print{position:relative;isolation:isolate;border-radius:12px;overflow:hidden;background:#222736;width:100%;max-width:100%;aspect-ratio:2.16;min-height:164px;box-shadow:0 1px 0 #fff,0 4px 12px #24273321}
+.scene-print:after{content:"";position:absolute;inset:5px;border:1px solid #ffedbb6b;border-radius:8px;pointer-events:none}
+.scene-print img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 59%;pointer-events:none;z-index:-1}
+.scene-caption{position:absolute;inset:0;background:linear-gradient(0deg,#100e18bf,transparent 50%),linear-gradient(75deg,#101327d4,transparent 62%);display:flex;flex-direction:column;justify-content:end;padding:17px 20px;color:#fff6e4;text-shadow:0 1px 5px #2013168a}
+.scene-caption h4{font:600 25px/1.35 Georgia,"Songti SC",SimSun,serif;letter-spacing:.08em}
+.scene-caption h4:after{content:"✦";font:14px/1 serif;vertical-align:middle;color:#ffe4a1;margin-left:9px}
+.scene-caption p{font-size:13px;margin-top:5px;letter-spacing:.02em}
+.scene-meta{margin:15px 0 12px}
+.scene-state{gap:7px}
+.scene-state:before{content:"";width:8px;height:8px;border:1px solid currentColor;border-radius:50%}
+.scene-state[data-installed=true]:before{border:0;background:#345c50;box-shadow:0 0 0 2px #fff6}
+.scene-actions{margin-top:10px}
+.scene-plain,.scene-danger{font-size:13px;font-weight:550;gap:6px;padding:7px 10px;border-radius:10px;color:#454857}
+.scene-plain:hover{background:#fff7;color:#873d36}
+.scene-error{color:#82352d;font-size:13px}
+.scene-progress{font-size:12px;color:#3f4552}
+.scene-progress progress{width:100%;height:6px;accent-color:#252831;display:block;margin:8px 0}
+.scene-confirm{margin:auto;width:min(336px,90vw);padding:20px;border-radius:16px;border:1px solid #fff9;background:linear-gradient(145deg,#f8f6f7,#dfe1ec);box-shadow:0 14px 44px #14152150;color:#242531}
+.scene-confirm::backdrop{background:#23243352;backdrop-filter:blur(4px)}
+.scene-confirm h4{font-size:17px;font-weight:700}
+.scene-confirm p{margin:10px 0 16px;font-size:14px;color:#4d4f5e;line-height:1.7}
+.scene-confirm .scene-actions{justify-content:end}
+.scene-danger{color:white;background:#843f3f}
+.scene-danger:hover{background:#692d2d}
+html:lang(en) .main-tabs [role=tab]{flex:0 0 auto;min-width:55px;padding-inline:11px}
+@media(max-width:465px){html:lang(en) .main-tabs [role=tab]{font-size:13px;min-width:48px;padding-inline:7px}}
